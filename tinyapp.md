@@ -10,9 +10,9 @@ The TinyApp sample application that is included with Lighthouse 2 demonstrates h
 
 At the top of main.cpp three variables are declared:
 
-`static RenderAPI* renderer = 0;
-static GLTexture* renderTarget = 0;
-static Shader* shader = 0;`
+`static RenderAPI* renderer = 0;`
+`static GLTexture* renderTarget = 0;`
+`static Shader* shader = 0;`
 
 The renderer refers to the RenderSystem, which will be our contact in the Lighthouse 2 system: it loads and stores the scene, accepts scene changes, and it communicates with the render core, which is the low-level rendering component.
 
