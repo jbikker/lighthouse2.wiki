@@ -1,3 +1,3 @@
 # App_MatUI breakdown
 
-Under construction.
+This page extends on the basic application information provided on the [TinyApp](tinyapp) page.
