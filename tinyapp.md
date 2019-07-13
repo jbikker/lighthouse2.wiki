@@ -1,16 +1,3 @@
-# Lighthouse 2 platform overview
+# TinyApp application breakdown
 
-**Application layer**
-
-* tinyapp breakdown (TODO)
-* app_matui breakdown (TODO
-
-**RenderSystem layer**
-
-RenderSystem overview (TODO)
-
-**Render core layer**
-
-* OptixPrime_b core (TODO)
-* OptixRTX_b core (TODO)
-* SoftRasterizer core (TODO)
+(TODO)
