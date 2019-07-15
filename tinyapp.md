@@ -14,7 +14,11 @@ At the top of main.cpp three variables are declared:
 `static GLTexture* renderTarget = 0;`\
 `static Shader* shader = 0;`
 
-The renderer refers to the RenderSystem, which will be our contact in the Lighthouse 2 system: it loads and stores the scene, accepts scene changes, and it communicates with the render core, which is the low-level rendering component.
+The renderer refers to the RenderSystem, which will be our contact in the Lighthouse 2 system: it loads and stores the scene, accepts scene changes, and it communicates with the render core, which is the low-level rendering component. Variable `renderer` is initialized in the main function:
+
+`renderer = RenderAPI::CreateRenderAPI( "rendercore_optixprime_b.dll" );`
+
+Any of the available dlls should work, but each of them may implement the API differently. In this case the optixprime_b render core is used, which implements a simple path tracer ('_b' stands for 'basic') and uses NVidia's Optix Prime to trace rays. Obviously Optix Prime requires an NVidia GPU. In practice not all cores will be compatible (or efficient) on your hardware.
 
 The renderTarget is a GLTexture. The GLTexture object is a thin wrapper around an actual texture ID (GLuint), which also stores the texture width and height. All rendering will be done to this texture. This is important, because a texture resides in GPU memory, so rendering and displaying the rendering result does not involve any CPU-GPU traffic. For a real-time system this is absolutely essential.
 
