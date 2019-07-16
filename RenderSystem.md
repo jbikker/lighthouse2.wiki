@@ -41,12 +41,12 @@ The RenderSyetem implements the following API:
 
 Loads a core. A single core can be active. Changing cores at run-time is not guaranteed to work yet.
 
-`void SerializeMaterials( const char* xmlFile );`
+`void SerializeMaterials( const char* xmlFile );`\
 `void DeserializeMaterials( const char* xmlFile );`
 
 Save or load the current set of materials. These functions exist because most supported file formats do not support all the material properties that Lighthouse 2 supports. The serialization functions allow run-time changes to be persistent.
 
-`void DeserializeCamera( const char* camera );`
+`void DeserializeCamera( const char* camera );`\
 `void SerializeCamera( const char* camera );`
 
 Like the materials, the camera can be stored to and restored from a human-readable xml file.
@@ -59,7 +59,7 @@ The AddMesh function invokes the appropriate importer to add a mesh to the syste
 
 Creating geometry from code is feasible, and for light sources, often desirable. The AddQuad function simply creates a quad, which can be used as a floor plane or as a light source. Note that the quad can be oriented using an arbitrary transform after instantiation.
 
-`int AddInstance( const int meshId, const mat4& transform = mat4() );`
+`int AddInstance( const int meshId, const mat4& transform = mat4() );`\
 `void SetInstanceTransform( const int instId, const mat4& transform );`
 
 Meshes do not show up in a scene unless an instance is added. One mesh can be instanced multiple times. An instance can use an arbitrary transform stored in a 4x4 matrix. The mesh/instace model is supported by Optix, Optix Prime, Embree and RadeonRays.
@@ -80,18 +80,18 @@ Get the scene camera. This is mostly for convenience: the scene is not limited t
 
 Like geometry, materials can be created from code. The method takes a base color, but after this, any of the material properties can be altered by directly accessing the data members. Any change to a material will trigger synchronization at the next call to `SynchronizeSceneData`.
 
-`int GetTriangleMaterialID( const int triId, const int instId );`
+`int GetTriangleMaterialID( const int triId, const int instId );`\
 `HostMaterial* GetTriangleMaterial( const int triId, const int instId );`
 
 A host material can be retrieved using its identifier or using a direct pointer. Obtaining materials is typically used with the 'probe' functionality.
 
-`HostMaterial* GetMaterial( const int matId );`
+`HostMaterial* GetMaterial( const int matId );`\
 `int FindMaterialID( const char* name );`
 
 Materials can also be obtained directly, by id or by name.
 
-`int AddPointLight( ... );`
-`int AddSpotLight( ... );`
+`int AddPointLight( ... );`\
+`int AddSpotLight( ... );`\
 `int AddDirectionalLight( ... );`
 
 Besides area lights (which can be created using `AddQuad`) the scene may contain point lights, spot lights and directional lights. Not all cores may support all light types (or any lighting at all).
