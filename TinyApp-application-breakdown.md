@@ -1,5 +1,3 @@
-# TinyApp application breakdown
-
 The TinyApp sample application that is included with Lighthouse 2 demonstrates how the system can be used in a small application. It is also useful for starting your own application: to do this:
 
 * copy the project folder
