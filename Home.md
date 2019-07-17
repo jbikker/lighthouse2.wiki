@@ -2,7 +2,7 @@
 
 **Application layer**
 
-* [tinyapp breakdown](TinyApp)
+* [tinyapp breakdown](TinyApp application breakdown)
 * [app_matui breakdown](app_matui)
 
 **RenderSystem layer**
