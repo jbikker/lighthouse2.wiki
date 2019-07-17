@@ -1,5 +1,3 @@
-# RenderSystem Overview
-
 The RenderSystem has the following responsibilities:
 
 * loading and storing a host-side copy of the scene;
