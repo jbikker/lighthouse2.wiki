@@ -1,5 +1,3 @@
-# Render Cores
-
 A lowest layer in the Lighthouse 2 platform is the render core. A core (there are typically multiple available) is responsible for actual rendering, often via a low-level ray tracing library such as Optix, Optix Prime, Embree or RadeonRays. A render core implements the following API (partially shown here for clarity):
 
 `void SetTarget( GLTexture* target, const uint spp );`
