@@ -16,3 +16,7 @@
 * OptixPrime_b core (TODO)
 * OptixRTX_b core (TODO)
 * SoftRasterizer core (TODO)
+
+[Building and running Lighthouse 2]
+
+[Trouble shooting](TroubleShooting)
