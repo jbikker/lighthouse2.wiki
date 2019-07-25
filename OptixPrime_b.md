@@ -1,1 +1,1 @@
-This page describes the (render core)[RenderCore] OptixPrime_b.
+This page describes the [render core](RenderCore) OptixPrime_b.
