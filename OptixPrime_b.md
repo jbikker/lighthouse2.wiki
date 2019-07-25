@@ -36,4 +36,57 @@ Like other render cores, the OptixPrime_b core renders to an OpenGL texture, pro
 
 **UpdateTopLevel**
 
-The *top level* is part of the acceleration structure that Optix uses for efficient ray/scene intersections. 
+The *top level* is part of the acceleration structure that Optix uses for efficient ray/scene intersections. It is a bounding volume hierarchy over the (possibly transformed) bounding boxes of the instances in the scene. Since it is small, it can be updated each frame in very little time. Using the top level hierarchy, *rigid motion* is essentially free. Rigid motion here refers to all animation that can be expressed using a matrix transform: translation, rotation, scaling, shearing, and so on. `UpdateTopLevel` notifies Optix Prime of the current set of instances and their transforms:
+
+`CHK_PRIME( rtpModelSetInstances( *topLevel, instancesBuffer, transformBuffer ) );`\
+`CHK_PRIME( rtpModelUpdate( *topLevel, RTP_MODEL_HINT_ASYNC ) );`
+
+The instance transforms are also needed in the CUDA code. Therefore, whenever the top level is updated, the updated instances in device memory must also be synchronized.
+
+**Render**
+
+The Render method performs the actual rendering using path tracing to the OpenGL texture. The first step is ensuring that the render target is no longer in use, e.g. by post processing of the previous frame:
+
+`glFinish();`
+
+Next, we check if convergence needs to restart. This is typically the case when the scene or the camera viewpoint changed. In all other cases, we add a new sample for each pixel to the accumulator. We get the average sample values by dividing the accumulated values by the sample count. When convergence restarts, the seed is also reset to ensure static noise while moving. In practice this is much easier on the eyes.
+
+`accumulator->Clear( ON_DEVICE );`\
+`samplesTaken = 0;`\
+`camRNGseed = 0x12345678;`
+
+The wavefront algorithm starts with the setup of primary rays. For this, the `generateEyeRays` CUDA function is called:
+
+`generateEyeRays( SMcount, extensionRayBuffer[inBuffer]->DevPtr(), extensionRayExBuffer[inBuffer]->DevPtr(),`\
+`    RandomUInt( camRNGseed ), blueNoise->DevPtr(), samplesTaken,`\
+`    view.aperture, view.pos, right, up, view.p1, GetScreenParams() );`
+
+Executing the CUDA function fills a buffer with primary rays. This buffer can directly be used by Optix Prime, which will find the nearest intersection for each ray in the buffer. Optix Prime uses a *query* for this, which we prepare just outside the wavefront loop:
+
+`RTPquery query;`\
+`CHK_PRIME( rtpQueryCreate( *topLevel, RTP_QUERY_TYPE_CLOSEST, &query ) );`
+
+The wavefront loop starts with tracing the prepared rays:
+
+`CHK_PRIME( rtpQueryExecute( query, RTP_QUERY_HINT_NONE ) );`
+
+The intersection results are then used in the `shade` CUDA function. This function determines for each pixel if a new path segment is to be generated, which will be the input for the next iteration of the wavefront loop. The `shade` function may also generate one shadow ray per pixel per path segment.
+
+Once the wavefront loop completes, the shadow rays are traced in a separate Optix query.
+
+`if (counters.shadowRays > 0)`\
+`{`\
+`    ...`\
+`}`
+
+After executing the wavefront loop, the accumulator now contains one or more samples for each pixel. The final image is constructed in the finalizeRender CUDA function, which divides the color of each pixel in the accumulator by the sample count, and applies brightness and contrast. After this, the OpenGL texture is released.
+
+`finalizeRender( accumulator->DevPtr(), scrwidth, scrheight, samplesTaken, brightness, contrast );`\
+`renderTarget.UnbindSurface();`
+
+**Shade**
+
+(TODO)
+
+
+ 
