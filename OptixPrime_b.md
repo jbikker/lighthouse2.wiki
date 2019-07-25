@@ -36,4 +36,4 @@ Like other render cores, the OptixPrime_b core renders to an OpenGL texture, pro
 
 **UpdateTopLevel**
 
-(TODO)
+The *top level* is part of the acceleration structure that Optix uses for efficient ray/scene intersections. 
