@@ -28,6 +28,12 @@ The scene that the RenderSystem provides typically consists of one or more insta
 `topLevel = new RTPmodel();`\
 `CHK_PRIME( rtpModelCreate( context, topLevel ) );`
 
-The remainder of the intitialization (TODO)
+The remainder of the `Init` method prepares counters, blue noise data and timing events.
 
+**SetTarget**
 
+Like other render cores, the OptixPrime_b core renders to an OpenGL texture, provided via the `SetTarget` method. The core needs several buffers, shared between Optix and CUDA, which are allocated when `SetTarget` is executed. `SetTarget` is executed whenever the window size changes. To prevent frequent allocation/deallocation, the `SetTarget` method reserves some extra space, which can be used to grow the render target without reallocations.
+
+**UpdateTopLevel**
+
+(TODO)
