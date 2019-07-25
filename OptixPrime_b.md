@@ -1,1 +1,1 @@
-This page describes the [render core](RenderCores) OptixPrime_b.
+This page describes the [render core](RenderCores) OptixPrime_b. This render core uses NVIDIA's Optix to produce path traced images of the scene supplied by the [RenderSystem](RenderSystem). For optimal performance on pre-RTX GPUs, a subsystem of Optix, Optix Prime, is used.
