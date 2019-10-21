@@ -11,7 +11,7 @@ The buffers are constructed during execution of the shade kernel, which you can 
 
 To visualize these buffers, just press F4 when using the filtering core. This will launch kernel finalizeFilterDebug (at the end of finalize_shared.h) which shows a different feature buffer in each quadrant of the screen. The finalizeFilterDebug kernel code may be helpful to understand the contents of these buffers.
 
-** Filter flow**
+**Filter flow**
 
 As in the other cores, The Optix7Filter core executes the shade kernel from rendercore.cpp. This happens in a loop, which implements the wavefront algorithm:
 
@@ -23,7 +23,7 @@ As in the other cores, The Optix7Filter core executes the shade kernel from rend
 
 After step 5 the feature buffers are ready to be finalized by the code in finalize_shared.h.
 
-** PrepareFilter **
+**PrepareFilter**
 
 Based on the feature buffers and information from the previous frame two additional buffers are filled. This happens in the prepareFilter kernel. The buffers are:
 
@@ -32,6 +32,6 @@ Based on the feature buffers and information from the previous frame two additio
 
 The final A-Trous filter is then executed by repeatedly calling the applyFilter kernel.
 
-** Future work **
+**Future work**
 
 The feature buffers produced by the path tracer can be used to feed other filters, such as an ANN filter. The SVGF filter implementation can be extended with motion vector calculation for glossy materials and dielectrics.
