@@ -13,9 +13,10 @@
 
 [Render Core overview](RenderCores)
 
+* Optix7 core (TODO)
 * OptixPrime_b core (TODO)
-* OptixRTX_b core (TODO)
 * SoftRasterizer core (TODO)
+* [Optix7Filter core](Optix7Filter)
 
 **Building and running Lighthouse 2**
 
