@@ -8,7 +8,7 @@ CUDA tends to struggle with recent versions of Visual Studio. CUDA 10.1 claims t
 
 **Running**
 
-To start Lighthouse 2, tag one of the applications (i.e., app_matui or tinyapp) as Startup Project (e.g., right-click tinyapp, 'Set as Startup Project'). Then press F5 (or via the menu: Debug->Start Debugging) to build and run the application.
+To start Lighthouse 2, tag one of the applications (i.e., imguiapp, app_matui or tinyapp) as Startup Project (right-click tinyapp, 'Set as Startup Project'). Then press F5 (or via the menu: Debug->Start Debugging) to build and run the application.
 
 If the application crashes, check the following:
 
