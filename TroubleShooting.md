@@ -12,6 +12,7 @@ To start Lighthouse 2, tag one of the applications (i.e., imguiapp, app_matui or
 
 If the application crashes, check the following:
 
+* You need quite fresh drivers for the Optix / CUDA cores. Update your drivers if you didn't do so very recently.
 * Lighthouse 2 assumes a Maxwell-class GPU or later (Pascal, Volta, Turing). If your device is older, for now the only option is the software rasterizer. It may be possible to get Lighthouse 2 to run on your device; if this is relevant to you please let me know.
 * If you are running on a laptop, chances are that by default the 'integrated GPU' is used, instead of the NVIDIA GPU. You can change this in the NVIDIA control panel, either globally (not recommended) or for specific applications.
 
