@@ -2,7 +2,7 @@
 
 Lighthouse 2 should compile and run out-of-the-box, in theory. In practice, 'it works on my machine'.
 
-The most common problem with building Lighthouse 2 is CUDA. Lighthouse 2 uses CUDA 11.1 (update 1), which must be installed on your system. You can find CUDA 11.1 here: https://developer.nvidia.com/cuda-downloads . You don't have to download the Optix library; this is included with the Lighthouse 2 download.
+The most common problem with building Lighthouse 2 is CUDA. Lighthouse 2 uses CUDA 11.7, which must be installed on your system. You can find CUDA 11.7 here: https://developer.nvidia.com/cuda-downloads . You don't have to download the Optix library; this is included with the Lighthouse 2 download.
 
 **Running**
 
